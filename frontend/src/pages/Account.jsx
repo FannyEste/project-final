@@ -25,8 +25,10 @@ const Account = () => {
     });
     if (!response.ok) throw new Error("That email and password don't match. Try again.");
     const data = await response.json();
-    if (!data.token) throw new Error("Something went wrong signing you in. Try again.");
-    await login(data.token, data.user);
+    // The backend sends the token as `accessToken`
+    const token = data.accessToken || data.token;
+    if (!token) throw new Error("Something went wrong signing you in. Try again.");
+    await login(token, data.user);
     navigate(location.state?.from || "/dashboard");
   };
 
@@ -50,7 +52,13 @@ const Account = () => {
     try {
       await (isLogin ? handleLogin() : handleSignup());
     } catch (err) {
-      setMessage({ type: "error", text: err.message || "We can't reach the server right now. Try again in a minute." });
+      const offline = err instanceof TypeError; // fetch failed: server asleep or unreachable
+      setMessage({
+        type: "error",
+        text: offline
+          ? "We can't reach the server right now. It may be waking up: wait a minute and try again."
+          : err.message,
+      });
     } finally {
       setBusy(false);
     }
