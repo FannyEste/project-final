@@ -25,20 +25,23 @@ const ScrollManager = () => {
 
 const App = () => {
   const { user, loading } = useAuth();
+  const location = useLocation();
   if (loading) return null;
 
   return (
     <>
       <ScrollManager />
       <Navbar />
+      <div className="page">
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/account" element={user ? <Navigate to="/dashboard" replace /> : <Account />} />
+        <Route path="/account" element={user ? <Navigate to={location.state?.from || "/dashboard"} replace /> : <Account />} />
         <Route path="/community" element={<ProtectedRoute><Community /></ProtectedRoute>} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/cycles/:phase" element={<PhasePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </div>
       <Footer />
     </>
   );

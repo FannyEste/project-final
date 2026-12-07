@@ -85,10 +85,10 @@ const Navbar = () => {
                 ))}
               </div>
             </div>
-            <NavLink to="/dashboard" className="nav__link">
+            <NavLink to={user ? "/dashboard" : "/account"} state={user ? undefined : { from: "/dashboard" }} className={({ isActive }) => `nav__link ${user && isActive ? "active" : ""}`}>
               My calendar
             </NavLink>
-            <NavLink to="/community" className="nav__link">
+            <NavLink to={user ? "/community" : "/account"} state={user ? undefined : { from: "/community" }} className={({ isActive }) => `nav__link ${user && isActive ? "active" : ""}`}>
               Community
             </NavLink>
             <Link to="/#news" className="nav__link">

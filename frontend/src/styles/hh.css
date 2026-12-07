@@ -82,6 +82,14 @@ ul {
 
 /* ---------- Layout ---------- */
 
+/* Pages always fill the screen, so the dark footer never flashes up
+   while a page is loading or redirecting. */
+.page,
+.page-placeholder {
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+}
+
 .container {
   width: 100%;
   max-width: var(--container);

@@ -27,7 +27,7 @@ const Account = () => {
     const data = await response.json();
     if (!data.token) throw new Error("Something went wrong signing you in. Try again.");
     await login(data.token, data.user);
-    navigate("/dashboard");
+    navigate(location.state?.from || "/dashboard");
   };
 
   const handleSignup = async () => {
