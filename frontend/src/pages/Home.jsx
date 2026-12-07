@@ -57,7 +57,9 @@ const Home = () => {
             <p className="eyebrow eyebrow--rose">Safe space · Messy thoughts · Real talk</p>
             <h1 className="h1 hero__title">
               <span>Welcome to</span>
-              <span>Hormonal Heaven</span>
+              <span className="hero__brand">
+                hormonal <em>heaven</em>
+              </span>
             </h1>
             <div className="row">
               <a href="#tracker" className="btn btn--primary btn--lg">

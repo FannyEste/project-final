@@ -20,9 +20,9 @@
   --pink: #f9c6d4;
   --white: #fff;
 
-  --logo-font: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --logo-font: "Fraunces", Georgia, serif;
   --serif: var(--sans); /* headings use Poppins, like the original site */
-  --sans: "Poppins", system-ui, sans-serif;
+  --sans: "Poppins", Arial, sans-serif;
 
   --container: 1240px;
   --gutter: 32px;
@@ -896,6 +896,18 @@ em.pink,
 }
 .hero__title span {
   display: block;
+}
+/* "hormonal heaven" written like the logo */
+.hero__brand {
+  font-family: var(--logo-font);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-size: 1.12em;
+  line-height: 1;
+}
+.hero__brand em {
+  font-style: italic;
 }
 .hero__art {
   position: relative;
