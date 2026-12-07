@@ -54,14 +54,19 @@ const Home = () => {
 
         <div className="container hero__grid">
           <div className="hero__text">
+            <p className="eyebrow eyebrow--rose">Safe space · Messy thoughts · Real talk</p>
             <h1 className="h1 hero__title">
               <span>Welcome to</span>
               <span>Hormonal Heaven</span>
             </h1>
-            <p className="hero__subtitle">Safe space. Messy thoughts. Real talk.</p>
-            <Link to={user ? "/dashboard" : "/account"} state={user ? undefined : { signup: true }} className="btn btn--original">
-              Get Started
-            </Link>
+            <div className="row">
+              <a href="#tracker" className="btn btn--primary btn--lg">
+                Find my phase
+              </a>
+              <a href="#phases" className="btn btn--glass btn--lg">
+                Explore the 4 phases
+              </a>
+            </div>
           </div>
 
           <div className="hero__art">

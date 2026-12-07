@@ -63,7 +63,7 @@ const Account = () => {
         <div className="sky__cloud sky__cloud--2" />
       </div>
       <div className="auth__card card">
-        <CloudMark width={64} color="#66489D" />
+        <CloudMark width={64} />
         <h1 className="h2">{isLogin ? <>Welcome <em>back</em></> : <>Create your <em>account</em></>}</h1>
         <p className="muted">
           {isLogin ? "Log in to see your calendar and join the community." : "Save your cycle, see every phase on your calendar and join the community."}
