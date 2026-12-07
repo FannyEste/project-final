@@ -1,0 +1,247 @@
+// Content for the four phases. Days are for a 28-day cycle; every body is different.
+// Images live in /public/images. To change a playlist, paste its Spotify id in `playlist.id`.
+
+const PLAYLIST = "11DVNTiYQqCmSwY7pGZfTu";
+
+export const phases = {
+  menstrual: {
+    id: "menstrual",
+    number: 1,
+    name: "Menstrual",
+    season: "Winter",
+    days: "1–5",
+    color: "#F8C4CF",
+    deep: ["#E0566F", "#8E3A5C"],
+    chart: [20, 113],
+    hero: { img: "/images/rose.webp", alt: "A red rose held against white underwear", pos: "50% 50%", tint: "59,20,40" },
+    card: { img: "/images/rose.webp", alt: "A red rose held against white underwear", text: "Hormones are at their lowest. Rest, warmth and iron-rich food." },
+    title: "Rest and recharge",
+    intro: "Your uterus sheds its lining and your hormones are at their lowest. Rest is productive here.",
+    chips: ["Estrogen ↓", "Progesterone ↓", "Energy: low"],
+    compass: { energy: "Low", eat: "Lentils, soups", move: "Yoga, walks", text: "Estrogen and progesterone are low. You may feel tired or crampy: warmth, iron and slow mornings help." },
+    body: {
+      title: ["Find it ", "before", " you feel it."],
+      text: "Estrogen and progesterone drop at the end of the last cycle, and that drop starts your period. Many people feel tired, crampy or more introverted. From day 3 or 4, estrogen slowly starts to climb again.",
+    },
+    feel: ["Cramps", "Low energy", "Lower back pain", "Bloating", "Wanting to be alone", "Headaches"],
+    feelNote: "Soaking a pad or tampon every hour, or pain that stops your day? Talk to a doctor.",
+    spotlight: {
+      kind: "kit",
+      title: ["Your ", "period kit"],
+      intro: "No right or wrong choice. Find what feels comfortable for your body and your day.",
+      items: [
+        { title: "Menstrual cup", img: "/images/cup-pink.webp", alt: "A hand holding a menstrual cup against a pink wall", tags: ["Up to 12 h", "Reusable"], text: "Medical silicone that collects instead of absorbs. Takes a few cycles to get used to." },
+        { title: "Pad", img: "/images/pad.webp", alt: "A hand holding a pad", tags: ["4–8 h", "Easy to start"], text: "Nothing to insert. Good for nights and heavy days; washable cloth pads exist too." },
+        { title: "Tampon", img: "/images/tampon.webp", alt: "A hand holding a tampon", tags: ["Max 8 h", "Discreet"], text: "Pick the lowest absorbency you need and change it as often as the pack says." },
+      ],
+    },
+    food: {
+      title: ["Eat ", "warm"],
+      intro: "Iron and vitamin C to replace what you lose, and warm food that is easy on your belly.",
+      img: { src: "/images/recipe1.webp", alt: "A plate of greens, beans, avocado and plantain" },
+      items: [
+        { name: "Lentils & leafy greens", why: "Iron to make up for blood loss. Add lemon: vitamin C helps you absorb it." },
+        { name: "Ginger tea", why: "Warming, and may ease cramps and nausea." },
+        { name: "Salmon, walnuts, chia", why: "Omega-3 fats help calm inflammation." },
+        { name: "Dark chocolate", why: "A little magnesium for tense muscles, and comfort." },
+      ],
+    },
+    move: {
+      title: ["Move ", "gently"],
+      items: [
+        { name: "Gentle yoga", text: "Eases cramps and relaxes the pelvis.", img: "/images/yoga-mat.webp", alt: "A woman kneeling on a yoga mat" },
+        { name: "Breathwork", text: "Calms the nervous system and helps with pain.", img: "/images/sky-stretch.webp", alt: "A woman stretching her arms up, breathing under a blue sky", pos: "54% 40%" },
+        { name: "Light stretching", text: "Keeps blood flowing without pushing.", img: "/images/legs-up.webp", alt: "A woman lying down with legs raised" },
+      ],
+    },
+    playlist: { title: ["Slow songs for", "slow days"], id: PLAYLIST },
+    care: [
+      { icon: "heat", title: "Heat pad", text: "Warmth on your belly relaxes the muscles." },
+      { icon: "moon", title: "Extra sleep", text: "Go to bed earlier; your body is working." },
+      { icon: "drop", title: "Hydrate", text: "Water and herbal tea help with bloating." },
+      { icon: "journal", title: "Journal", text: "A good time to look back on the last month." },
+    ],
+  },
+
+  follicular: {
+    id: "follicular",
+    number: 2,
+    name: "Follicular",
+    season: "Spring",
+    days: "6–13",
+    color: "#FBE3A4",
+    deep: ["#D69A3A", "#8E5E1E"],
+    chart: [113, 262],
+    hero: { img: "/images/flower-girl.webp", alt: "A woman with a red bob holding a pink flower in front of a green drape", pos: "50% 18%", tint: "24,60,36" },
+    card: { img: "/images/tulip.webp", alt: "Hands holding a pink tulip in front of the belly", text: "Estrogen rises. Fresh ideas, more energy, try something new." },
+    title: "A fresh start",
+    intro: "Your body gets an egg ready and estrogen climbs. Energy, mood and curiosity usually rise with it.",
+    chips: ["Estrogen ↑", "FSH ↑", "Energy: rising"],
+    compass: { energy: "Rising", eat: "Fresh, fermented", move: "Cardio, dance", text: "Estrogen rises and so do energy and curiosity. A good time to plan, learn and try new things." },
+    body: {
+      title: ["Spring is ", "on its way."],
+      text: "After your period, FSH tells your ovaries to grow a few follicles, and one of them takes the lead. As it grows it makes estrogen, which rebuilds the uterine lining and often lifts your mood, energy and focus.",
+    },
+    feel: ["More energy", "Better mood", "Curious & social", "Clearer skin", "Lighter appetite", "Wanting to plan"],
+    feelNote: "Not feeling a boost? That's normal too. Every cycle is different.",
+    spotlight: {
+      kind: "cards",
+      title: ["Use the ", "momentum"],
+      intro: "Rising estrogen is great for starting things. Make the most of it.",
+      items: [
+        { icon: "spark", title: "Start a project", text: "Fresh energy makes a good launch pad for something new." },
+        { icon: "book", title: "Learn something", text: "Focus and memory feel sharper for many people." },
+        { icon: "calendar", title: "Plan your month", text: "Put the big tasks here, before the luteal slow-down." },
+        { icon: "people", title: "Try a new class", text: "Say yes to that workshop or workout you've been eyeing." },
+      ],
+    },
+    food: {
+      title: ["Eat ", "fresh"],
+      intro: "Light, fresh food with plenty of fibre and protein to feed your new energy.",
+      img: { src: "/images/orange-fruits.webp", alt: "Oranges, orange peppers and papaya on a peach background", pos: "50% 50%" },
+      items: [
+        { name: "Kimchi, kefir, yoghurt", why: "Fermented food feeds a healthy gut." },
+        { name: "Eggs & lean protein", why: "Building blocks for your muscles as you move more." },
+        { name: "Sprouts & leafy greens", why: "Fibre, folate and crunch." },
+        { name: "Oats & whole grains", why: "Slow energy that lasts through the day." },
+      ],
+    },
+    move: {
+      title: ["Try ", "something new"],
+      items: [
+        { name: "Cycling", text: "Steady cardio while your stamina builds.", img: "/images/cycling.webp", alt: "Riding a road bike, seen from above" },
+        { name: "Power yoga", text: "Flow and strength together.", img: "/images/poweryoga.webp", alt: "Feet in a power yoga class" },
+        { name: "HIIT", text: "Short, fun bursts as energy rises.", img: "/images/hiit.webp", alt: "A woman doing a jumping lunge" },
+      ],
+    },
+    playlist: { title: ["Fresh starts,", "new songs"], id: PLAYLIST },
+    care: [
+      { icon: "sun", title: "Morning light", text: "Get outside early to set your body clock." },
+      { icon: "people", title: "Make plans", text: "You may feel like seeing people; go for it." },
+      { icon: "leaf", title: "Light skincare", text: "Skin is often calmer now; keep it simple." },
+      { icon: "journal", title: "Set intentions", text: "Write down what you want this cycle." },
+    ],
+  },
+
+  ovulatory: {
+    id: "ovulatory",
+    number: 3,
+    name: "Ovulatory",
+    season: "Summer",
+    days: "14–16",
+    color: "#F9CBB3",
+    deep: ["#F08A5B", "#B04A34"],
+    chart: [262, 318],
+    hero: { img: "/images/bodies.webp", alt: "Three women in soft-coloured underwear standing close together", pos: "50% 40%", tint: "70,28,18" },
+    card: { img: "/images/laughing.webp", alt: "Two women laughing on the floor, one stretching", text: "Estrogen and LH peak. Confident, social, glowing." },
+    title: "Your summer",
+    intro: "An egg is released and estrogen peaks. Many people feel confident, social and full of energy.",
+    chips: ["Estrogen peak", "LH surge", "Energy: high"],
+    compass: { energy: "High", eat: "Fibre, berries", move: "HIIT, strength", text: "Estrogen and LH peak. You may feel confident, social and glowing. Lean into connection." },
+    body: {
+      title: ["The ", "peak", " of the cycle."],
+      text: "A surge of LH releases an egg, usually about 14 days before your next period. Estrogen peaks just before, and a small rise in testosterone can lift confidence and libido. The egg lives 12–24 hours, but sperm can survive up to 5 days, so this is your most fertile time.",
+    },
+    feel: ["Confidence", "Higher libido", "Social energy", "Clear, stretchy discharge", "Light one-sided twinge", "Tender breasts"],
+    feelNote: "Strong pain around ovulation that comes back every month? Mention it to a doctor.",
+    spotlight: {
+      kind: "cards",
+      title: ["Signs of ", "ovulation"],
+      intro: "Your body gives clues. Learning them helps you know your cycle. Tracking alone is not birth control.",
+      items: [
+        { icon: "drop", title: "Discharge", text: "Clear, slippery and stretchy, like raw egg white." },
+        { icon: "thermo", title: "Body temperature", text: "Rises slightly after ovulation and stays up until your period." },
+        { icon: "pin", title: "Ovulation pain", text: "A light twinge on one side, from a few hours to two days." },
+        { icon: "test", title: "Ovulation tests", text: "Strips that pick up the LH surge 1–2 days before." },
+      ],
+    },
+    food: {
+      title: ["Eat ", "colourful"],
+      intro: "Light, colourful meals with plenty of fibre and antioxidants to match your high energy.",
+      img: { src: "/images/fruit-pile.webp", alt: "Oranges, lemons, broccoli, cauliflower and a pomegranate on a pink table", pos: "50% 85%" },
+      items: [
+        { name: "Berries & citrus", why: "Antioxidants and vitamin C." },
+        { name: "Quinoa & whole grains", why: "Fibre that keeps digestion moving." },
+        { name: "Colourful veg", why: "Peppers, tomatoes, beets: more colour, more nutrients." },
+        { name: "Water-rich fruit", why: "Melon and cucumber help you stay hydrated as you sweat more." },
+      ],
+    },
+    move: {
+      title: ["Go ", "big"],
+      items: [
+        { name: "HIIT", text: "Your strongest days: a good time to push.", img: "/images/exercise1.webp", alt: "A woman training on a mat at home" },
+        { name: "Strength", text: "Lift heavier, try that handstand.", img: "/images/handstand.webp", alt: "A woman in a handstand" },
+        { name: "Dance", text: "High energy and social. Bring a friend.", img: "/images/exercise2.webp", alt: "A smiling woman crouching against a pink wall" },
+      ],
+    },
+    playlist: { title: ["Main character", "energy"], id: PLAYLIST },
+    care: [
+      { icon: "people", title: "Connect", text: "Plan dates, calls and catch-ups." },
+      { icon: "heart", title: "Speak up", text: "A good time for big conversations." },
+      { icon: "sun", title: "SPF & glow", text: "Enjoy the glow; protect your skin." },
+      { icon: "shield", title: "Protection", text: "Not trying for a baby? Use contraception now." },
+    ],
+  },
+
+  luteal: {
+    id: "luteal",
+    number: 4,
+    name: "Luteal",
+    season: "Autumn",
+    days: "17–28",
+    color: "#DCCDF2",
+    deep: ["#9B7BD4", "#5B3F8F"],
+    chart: [318, 540],
+    hero: { img: "/images/sofa-sleep.webp", alt: "A woman curled up asleep on a sofa with soft pillows", pos: "50% 45%", tint: "40,24,62" },
+    card: { img: "/images/kneehug.webp", alt: "A woman resting her head on her knees", text: "Progesterone leads. Slow down, nest, be gentle with yourself." },
+    title: "Slow down, nest",
+    intro: "Progesterone takes the lead and your body gets ready for a possible pregnancy. Energy turns inward.",
+    chips: ["Progesterone ↑", "Estrogen ↓", "Energy: falling"],
+    compass: { energy: "Falling", eat: "Complex carbs", move: "Pilates, walks", text: "Progesterone leads and PMS can show up near the end. Be gentle, eat regularly and protect your sleep." },
+    body: {
+      title: ["Your inner ", "autumn."],
+      text: "The empty follicle becomes the corpus luteum and makes progesterone, which keeps the uterine lining ready. You may feel calm at first. If there is no pregnancy, both hormones fall in the last days, and that drop can bring PMS.",
+    },
+    feel: ["Cravings", "Bloating", "Tender breasts", "Mood swings", "Trouble sleeping", "Breakouts"],
+    feelNote: "Mood symptoms that take over your life every month could be PMDD. You don't have to push through: talk to a doctor.",
+    spotlight: {
+      kind: "cards",
+      title: ["Your ", "PMS toolkit"],
+      intro: "Small habits that can make the last week feel lighter.",
+      items: [
+        { icon: "chart", title: "Track it", text: "Note symptoms each month to see your own pattern." },
+        { icon: "plate", title: "Eat regularly", text: "Steady meals help with mood and cravings." },
+        { icon: "salt", title: "Less salt", text: "Can mean less bloating and fewer tender days." },
+        { icon: "cup", title: "Less caffeine", text: "Better sleep and calmer nerves." },
+      ],
+    },
+    food: {
+      title: ["Eat ", "cosy"],
+      intro: "Your body burns a little more energy now. Feed it with slow carbs, calcium and magnesium.",
+      img: { src: "/images/recipe3.webp", alt: "Dark chocolate cups on a plate" },
+      items: [
+        { name: "Sweet potato & oats", why: "Complex carbs for steady blood sugar and mood." },
+        { name: "Yoghurt, tofu, sesame", why: "Calcium, which may ease PMS symptoms." },
+        { name: "Nuts & dark chocolate", why: "Magnesium for cramps, sleep and cravings." },
+        { name: "Bananas & chickpeas", why: "Vitamin B6, linked to mood." },
+      ],
+    },
+    move: {
+      title: ["Slow ", "it down"],
+      items: [
+        { name: "Pilates", text: "Strong but controlled; great for the core.", img: "/images/exercise3.webp", alt: "A woman holding a pilates boat pose" },
+        { name: "Restorative yoga", text: "Long holds that calm the nervous system.", img: "/images/kneehug.webp", alt: "A woman resting her head on her knees" },
+        { name: "Walks", text: "Fresh air helps with mood and bloating.", img: "/images/legs.webp", alt: "Two women standing side by side, legs only" },
+      ],
+    },
+    playlist: { title: ["Cosy songs", "for nesting"], id: PLAYLIST },
+    care: [
+      { icon: "bath", title: "Warm bath", text: "Relaxes tense muscles before bed." },
+      { icon: "phone", title: "Wind down", text: "Screens off earlier to protect your sleep." },
+      { icon: "heart", title: "Say no", text: "Protect your energy. You don't owe anyone a yes." },
+      { icon: "shirt", title: "Comfy clothes", text: "Soft and loose for bloated days." },
+    ],
+  },
+};
+
+export const phaseList = ["menstrual", "follicular", "ovulatory", "luteal"].map((k) => phases[k]);

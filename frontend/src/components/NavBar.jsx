@@ -1,137 +1,123 @@
-import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/authContext";
-import "./NavBar.css";
-import LoginIcon from "../assets/login-icon.svg"; // Import your custom icon
+import { phaseList } from "../content/phases";
+import Logo from "./Logo";
 
 const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [cyclesDropdownOpen, setCyclesDropdownOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [scrollToNews, setScrollToNews] = useState(false); // Track NEWS click intent
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [cyclesOpen, setCyclesOpen] = useState(false);
+  const cyclesRef = useRef(null);
 
-  const handleAccountClick = () => {
-    if (user) {
-      navigate("/dashboard");
-    } else {
-      navigate("/account");
-    }
+  // Close menus when the page changes
+  useEffect(() => {
     setMenuOpen(false);
-  };
+    setCyclesOpen(false);
+  }, [location.pathname, location.hash]);
+
+  // Close the cycles dropdown when clicking outside it
+  useEffect(() => {
+    const onClick = (e) => {
+      if (cyclesRef.current && !cyclesRef.current.contains(e.target)) setCyclesOpen(false);
+    };
+    const onKey = (e) => e.key === "Escape" && (setCyclesOpen(false), setMenuOpen(false));
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   const handleLogout = () => {
     logout();
     navigate("/");
-    setMenuOpen(false);
   };
 
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
-
-  const toggleCyclesDropdown = () => {
-    setCyclesDropdownOpen(!cyclesDropdownOpen);
-  };
-
-  // 🔹 Scroll to News Section (Navigate First If Needed)
-  const handleScrollToNews = () => {
-    if (window.location.pathname !== "/") {
-      setScrollToNews(true); // Mark intent to scroll
-      navigate("/"); // Navigate to home
-    } else {
-      scrollToNewsSection(); // Scroll immediately if already on home
-    }
-    setMenuOpen(false);
-  };
-
-  // 🔹 Scroll to News Section
-  const scrollToNewsSection = () => {
-    const newsSection = document.getElementById("news-section");
-    if (newsSection) {
-      newsSection.scrollIntoView({ behavior: "smooth" });
-      setScrollToNews(false); // Reset intent after scrolling
-    }
-  };
-
-  // 🔹 After navigation, scroll to NEWS if needed
-  useEffect(() => {
-    if (scrollToNews && window.location.pathname === "/") {
-      setTimeout(scrollToNewsSection, 500); // Wait to ensure page is loaded before scrolling
-    }
-  }, [scrollToNews, window.location.pathname]);
+  const firstName = user?.name ? user.name.split(" ")[0] : "you";
 
   return (
-    <header className="navbar">
-      <div className="hamburger" onClick={toggleMenu}>
-        <span className={`line ${menuOpen ? "open" : ""}`}></span>
-        <span className={`line ${menuOpen ? "open" : ""}`}></span>
-        <span className={`line ${menuOpen ? "open" : ""}`}></span>
-      </div>
-
-      <nav className={`navbar-menu ${menuOpen ? "open" : ""}`}>
-        <Link to="/" className="navbar-link" onClick={() => setMenuOpen(false)}>
-          HOME
+    <header className="nav">
+      <div className="container nav__inner">
+        <Link to="/" className="nav__brand" aria-label="Hormonal Heaven, home">
+          <Logo />
         </Link>
-        <div className="navbar-dropdown">
-          <span className="navbar-link" onClick={toggleCyclesDropdown}>
-            CYCLES
-          </span>
-          {cyclesDropdownOpen && (
-            <div className="dropdown-menu">
-              <Link to="/cycles/menstrual" className="dropdown-item" onClick={() => { 
-                setMenuOpen(false); 
-                setCyclesDropdownOpen(false); 
-              }}>
-                MENSTRUAL
-              </Link>
-              <Link to="/cycles/follicular" className="dropdown-item" onClick={() => { 
-                setMenuOpen(false); 
-                setCyclesDropdownOpen(false); 
-              }}>
-                FOLLICULAR
-              </Link>
-              <Link to="/cycles/ovulatory" className="dropdown-item" onClick={() => { 
-                setMenuOpen(false); 
-                setCyclesDropdownOpen(false); 
-              }}>
-                OVULATORY
-              </Link>
-              <Link to="/cycles/luteal" className="dropdown-item" onClick={() => { 
-                setMenuOpen(false); 
-                setCyclesDropdownOpen(false); 
-              }}>
-                LUTEAL
-              </Link>
-            </div>
-          )}
-        </div>
-        <Link to="/community" className="navbar-link" onClick={() => setMenuOpen(false)}>
-          COMMUNITY
-        </Link>
-        {/* 🔹 Clicking "News" navigates and scrolls */}
-        <span className="navbar-link" onClick={handleScrollToNews}>
-          NEWS
-        </span>
-      </nav>
 
-      <div className="navbar-account">
-        {user ? (
-          <>
-            <div className="navbar-login" onClick={handleAccountClick}>
-              <img src={LoginIcon} alt="Account Icon" className="login-icon" />
-              <span className="login-text">Profile</span>
+        <button
+          className={`nav__burger ${menuOpen ? "is-open" : ""}`}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="nav-menu"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          <span />
+          <span />
+        </button>
+
+        <div id="nav-menu" className={`nav__menu ${menuOpen ? "is-open" : ""}`}>
+          <nav className="nav__links" aria-label="Main">
+            <div className="nav__dropdown" ref={cyclesRef}>
+              <button
+                className="nav__link nav__link--button"
+                aria-expanded={cyclesOpen}
+                aria-haspopup="true"
+                onClick={() => setCyclesOpen((o) => !o)}
+              >
+                Cycles
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+                  <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </button>
+              <div className={`nav__panel ${cyclesOpen ? "is-open" : ""}`}>
+                {phaseList.map((p) => (
+                  <Link key={p.id} to={`/cycles/${p.id}`} className="nav__phase">
+                    <i style={{ background: p.color }} />
+                    <span>
+                      <b>{p.name}</b>
+                      <small>
+                        Days {p.days} · {p.season}
+                      </small>
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
-            <button onClick={handleLogout} className="logout-button">
-              Logout
-            </button>
-          </>
-        ) : (
-          <div className="navbar-login" onClick={handleAccountClick}>
-            <img src={LoginIcon} alt="Login Icon" className="login-icon" />
-            <span className="login-text">Account</span>
+            <NavLink to="/dashboard" className="nav__link">
+              My calendar
+            </NavLink>
+            <NavLink to="/community" className="nav__link">
+              Community
+            </NavLink>
+            <Link to="/#news" className="nav__link">
+              News
+            </Link>
+          </nav>
+
+          <div className="nav__actions">
+            {user ? (
+              <>
+                <Link to="/dashboard" className="btn btn--text">
+                  Hi, {firstName}
+                </Link>
+                <button onClick={handleLogout} className="btn btn--ghost">
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/account" className="btn btn--text">
+                  Log in
+                </Link>
+                <Link to="/account" state={{ signup: true }} className="btn btn--primary">
+                  Start tracking
+                </Link>
+              </>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </header>
   );

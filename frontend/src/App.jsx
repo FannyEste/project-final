@@ -1,45 +1,45 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/NavBar";
-import LandingPage from "./assets/pages/LandingPage";
-import Account from "./assets/pages/Account";
-import Community from "./assets/pages/Community";
-import Dashboard from "./assets/pages/Dashboard";
-import FollicularPage from "./assets/pages/FollicularPage";
-import OvulatoryPage from "./assets/pages/OvulatoryPage";
-import LutealPage from "./assets/pages/LutealPage";
-import MenstrualPage from "./assets/pages/MenstrualPage";
+import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Home from "./pages/Home";
+import PhasePage from "./pages/PhasePage";
+import Account from "./pages/Account";
+import Community from "./pages/Community";
+import Dashboard from "./pages/Dashboard";
 import { useAuth } from "./hooks/authContext";
-import "./index.css";
+
+// Scroll to top on page change, or to #section when the link has a hash.
+const ScrollManager = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" }), 60);
+      return () => clearTimeout(t);
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
 
 const App = () => {
   const { user, loading } = useAuth();
-  const isAuthenticated = !!user;
-
-  // Prevent rendering until authentication state is determined
-  if (loading) {
-    return <p>Loading...</p>;
-  }
+  if (loading) return null;
 
   return (
     <>
-      {/* Navbar */}
+      <ScrollManager />
       <Navbar />
-
-      {/* Routes for navigation */}
       <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/account" element={isAuthenticated ? <Navigate to="/dashboard" /> : <Account />} />
-        <Route path="/community" element={isAuthenticated ? <Community /> : <Navigate to="/account" />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/account" element={user ? <Navigate to="/dashboard" replace /> : <Account />} />
+        <Route path="/community" element={<ProtectedRoute><Community /></ProtectedRoute>} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/cycles/follicular" element={<FollicularPage />} />
-        <Route path="/cycles/ovulatory" element={<OvulatoryPage />} />
-        <Route path="/cycles/luteal" element={<LutealPage />} />
-        <Route path="/cycles/menstrual" element={<MenstrualPage />} />
-
-        {/* Redirect unknown routes to home */}
-        <Route path="*" element={<Navigate to="/" />} />
+        <Route path="/cycles/:phase" element={<PhasePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Footer />
     </>
   );
 };
